@@ -5,6 +5,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
+import { beforeAll, describe, expect, it } from 'vitest';
 
 const ROOT = path.resolve(__dirname);
 
@@ -50,8 +51,8 @@ describe('package.json dependency version updates', () => {
     pkg = readPackageJson();
   });
 
-  it('should have @angular-devkit/build-angular at version 20.3.25', () => {
-    expect(pkg.dependencies?.['@angular-devkit/build-angular']).toBe('20.3.25');
+  it('should have @angular-devkit/build-angular at version 20.3.29', () => {
+    expect(pkg.dependencies?.['@angular-devkit/build-angular']).toBe('20.3.29');
   });
 
   it('should not reference the old vulnerable @angular-devkit/build-angular version 20.3.18', () => {
@@ -74,9 +75,9 @@ describe('package-lock.json resolved version consistency', () => {
   });
 
   describe('@angular-devkit/build-angular', () => {
-    it('should resolve to version 20.3.25', () => {
+    it('should resolve to version 20.3.29', () => {
       const entry = lockEntry(lock, 'node_modules/@angular-devkit/build-angular');
-      expect(entry?.version).toBe('20.3.25');
+      expect(entry?.version).toBe('20.3.29');
     });
 
     it('should not reference old version 20.3.18 in its resolved URL', () => {
@@ -84,38 +85,38 @@ describe('package-lock.json resolved version consistency', () => {
       expect(entry?.resolved).not.toContain('20.3.18');
     });
 
-    it('should reference version 20.3.25 in its resolved URL', () => {
+    it('should reference version 20.3.29 in its resolved URL', () => {
       const entry = lockEntry(lock, 'node_modules/@angular-devkit/build-angular');
-      expect(entry?.resolved).toContain('20.3.25');
+      expect(entry?.resolved).toContain('20.3.29');
     });
 
-    it('should depend on @angular-devkit/architect at 0.2003.25', () => {
+    it('should depend on @angular-devkit/architect at 0.2003.29', () => {
       const entry = lockEntry(lock, 'node_modules/@angular-devkit/build-angular');
       expect(entry?.dependencies?.['@angular-devkit/architect']).toBe(
-        '0.2003.25'
+        '0.2003.29'
       );
     });
 
-    it('should depend on @angular-devkit/build-webpack at 0.2003.25', () => {
+    it('should depend on @angular-devkit/build-webpack at 0.2003.29', () => {
       const entry = lockEntry(lock, 'node_modules/@angular-devkit/build-angular');
       expect(entry?.dependencies?.['@angular-devkit/build-webpack']).toBe(
-        '0.2003.25'
+        '0.2003.29'
       );
     });
 
-    it('should depend on @angular-devkit/core at 20.3.25', () => {
+    it('should depend on @angular-devkit/core at 20.3.29', () => {
       const entry = lockEntry(lock, 'node_modules/@angular-devkit/build-angular');
-      expect(entry?.dependencies?.['@angular-devkit/core']).toBe('20.3.25');
+      expect(entry?.dependencies?.['@angular-devkit/core']).toBe('20.3.29');
     });
 
-    it('should depend on @angular/build at 20.3.25', () => {
+    it('should depend on @angular/build at 20.3.29', () => {
       const entry = lockEntry(lock, 'node_modules/@angular-devkit/build-angular');
-      expect(entry?.dependencies?.['@angular/build']).toBe('20.3.25');
+      expect(entry?.dependencies?.['@angular/build']).toBe('20.3.29');
     });
 
-    it('should depend on @ngtools/webpack at 20.3.25', () => {
+    it('should depend on @ngtools/webpack at 20.3.29', () => {
       const entry = lockEntry(lock, 'node_modules/@angular-devkit/build-angular');
-      expect(entry?.dependencies?.['@ngtools/webpack']).toBe('20.3.25');
+      expect(entry?.dependencies?.['@ngtools/webpack']).toBe('20.3.29');
     });
 
     it('should require esbuild optional dependency at 0.28.0', () => {
@@ -138,16 +139,16 @@ describe('package-lock.json resolved version consistency', () => {
       expect(entry?.dependencies?.['picomatch']).toBe('4.0.4');
     });
 
-    it('should depend on postcss at 8.5.12', () => {
+    it('should depend on postcss at 8.5.15', () => {
       const entry = lockEntry(lock, 'node_modules/@angular-devkit/build-angular');
-      expect(entry?.dependencies?.['postcss']).toBe('8.5.12');
+      expect(entry?.dependencies?.['postcss']).toBe('8.5.15');
     });
   });
 
   describe('@angular-devkit/build-webpack nested', () => {
-    it('should resolve to version 0.2003.25', () => {
+    it('should resolve to version 0.2003.29', () => {
       const entry = lockEntry(lock, 'node_modules/@angular-devkit/build-webpack');
-      expect(entry?.version).toBe('0.2003.25');
+      expect(entry?.version).toBe('0.2003.29');
     });
 
     it('should not reference old version 0.2003.18 in resolved URL', () => {
@@ -157,9 +158,9 @@ describe('package-lock.json resolved version consistency', () => {
   });
 
   describe('@ngtools/webpack', () => {
-    it('should resolve to version 20.3.25', () => {
+    it('should resolve to version 20.3.29', () => {
       const entry = lockEntry(lock, 'node_modules/@ngtools/webpack');
-      expect(entry?.version).toBe('20.3.25');
+      expect(entry?.version).toBe('20.3.29');
     });
 
     it('should not reference old version 20.3.18 in resolved URL', () => {
@@ -193,7 +194,11 @@ describe('package-lock.json resolved version consistency', () => {
         lock,
         'node_modules/copy-webpack-plugin/node_modules/serialize-javascript'
       );
-      expect(entry?.version).toMatch(/^7\./);
+
+      const topLevel = lockEntry(lock, 'node_modules/serialize-javascript');
+      const version = entry?.version ?? topLevel?.version ?? '';
+
+      expect(version).toMatch(/^7\./);
     });
 
     it('should not use old serialize-javascript 6.x', () => {
@@ -201,14 +206,16 @@ describe('package-lock.json resolved version consistency', () => {
         lock,
         'node_modules/copy-webpack-plugin/node_modules/serialize-javascript'
       );
-      expect(entry?.version).not.toMatch(/^6\./);
+      const topLevel = lockEntry(lock, 'node_modules/serialize-javascript');
+      const version = entry?.version ?? topLevel?.version ?? '';
+      expect(version).not.toMatch(/^6\./);
     });
   });
 
   describe('postcss (top-level)', () => {
-    it('should resolve to version 8.5.12', () => {
+    it('should resolve to version 8.5.15', () => {
       const entry = lockEntry(lock, 'node_modules/postcss');
-      expect(entry?.version).toBe('8.5.12');
+      expect(entry?.version).toBe('8.5.15');
     });
 
     it('should not reference old version 8.5.6 in resolved URL', () => {
@@ -283,12 +290,12 @@ describe('package-lock.json resolved version consistency', () => {
   });
 
   describe('build-angular nested @angular-devkit/architect', () => {
-    it('should resolve to version 0.2003.25', () => {
+    it('should resolve to version 0.2003.29', () => {
       const entry = lockEntry(
         lock,
         'node_modules/@angular-devkit/build-angular/node_modules/@angular-devkit/architect'
       );
-      expect(entry?.version).toBe('0.2003.25');
+      expect(entry?.version).toBe('0.2003.29');
     });
 
     it('should not reference old version 0.2003.18 in resolved URL', () => {
@@ -301,12 +308,12 @@ describe('package-lock.json resolved version consistency', () => {
   });
 
   describe('build-angular nested @angular-devkit/core', () => {
-    it('should resolve to version 20.3.25', () => {
+    it('should resolve to version 20.3.29', () => {
       const entry = lockEntry(
         lock,
         'node_modules/@angular-devkit/build-angular/node_modules/@angular-devkit/core'
       );
-      expect(entry?.version).toBe('20.3.25');
+      expect(entry?.version).toBe('20.3.29');
     });
 
     it('should not reference old version 20.3.18 in resolved URL', () => {
@@ -327,12 +334,12 @@ describe('package-lock.json resolved version consistency', () => {
   });
 
   describe('build-angular nested @angular/build', () => {
-    it('should resolve to version 20.3.25', () => {
+    it('should resolve to version 20.3.29', () => {
       const entry = lockEntry(
         lock,
         'node_modules/@angular-devkit/build-angular/node_modules/@angular/build'
       );
-      expect(entry?.version).toBe('20.3.25');
+      expect(entry?.version).toBe('20.3.29');
     });
 
     it('should not reference old version 20.3.18 in resolved URL', () => {
@@ -397,10 +404,10 @@ describe('package-lock.json resolved version consistency', () => {
   });
 
   describe('package.json and package-lock.json consistency', () => {
-    it('lock file root entry should reference @angular-devkit/build-angular ^20.3.25', () => {
+    it('lock file root entry should reference @angular-devkit/build-angular ^20.3.29', () => {
       const rootEntry = lock.packages[''];
       const dep = rootEntry?.dependencies?.['@angular-devkit/build-angular'] ?? '';
-      expect(dep).toContain('20.3.25');
+      expect(dep).toContain('20.3.29');
     });
 
     it('lock file version for @angular-devkit/build-angular should match package.json major.minor.patch', () => {
@@ -409,7 +416,7 @@ describe('package-lock.json resolved version consistency', () => {
       const lockVersion =
         lockEntry(lock, 'node_modules/@angular-devkit/build-angular')?.version ??
         '';
-      // Both should be 20.3.25
+      // Both should be 20.3.29
       expect(lockVersion).toBe(pkgVersion);
     });
 

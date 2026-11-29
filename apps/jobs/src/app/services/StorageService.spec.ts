@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
-
+import { strict as assert } from 'node:assert';
 import { StorageService } from './StorageService';
+import { describe, beforeEach, it } from 'vitest';
 
 describe('Storage', () => {
   let service: StorageService;
@@ -11,6 +12,6 @@ describe('Storage', () => {
   });
 
   it('should be created', () => {
-    expect(service).toBeTruthy();
+    assert.ok(service);
   });
 });
