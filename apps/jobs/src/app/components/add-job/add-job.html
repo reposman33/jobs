@@ -77,11 +77,12 @@
     </div>
 
     <div class="grid grid-cols-2 gap-4">
-      <label class="flex justify-end self-center font-medium text-gray-500">Status</label>
-      <mat-radio-group formControlName="status" class="flex flex-row gap-8">
-        <mat-radio-button value="pending">In afwachting</mat-radio-button>
+      <label class="flex justify-end self-center font-medium text-gray-1000">Status:</label>
+      <mat-radio-group formControlName="status" class="flex flex-row">
+        <mat-radio-button value="pending">In behandeling</mat-radio-button>
         <mat-radio-button value="accepted">Success</mat-radio-button>
-        <mat-radio-button value="rejected">Niks geworden</mat-radio-button>
+        <mat-radio-button value="rejected">Afwijzing</mat-radio-button>
+        <mat-radio-button value="ignored">Geen reactie</mat-radio-button>
       </mat-radio-group>
     </div>
 
