@@ -73,8 +73,7 @@ export class AddSollicitatieComponent implements OnInit {
 
   initializeForm(sollicitatie: Sollicitatie | null = null, id = ''): void {
     this.form = this.fb.group({
-      //eslint-disable-next-line @typescript-eslint/no-explicit-any
-      datum: [ this.getDate(sollicitatie?.datum as any as Timestamp),
+      datum: [ {value: this.getDate(sollicitatie?.datum) ?? new Date(), disabled: false},
         [Validators.required],
       ],
       aanvraag: [
@@ -139,6 +138,6 @@ export class AddSollicitatieComponent implements OnInit {
     this.router.navigate([route]);
   }
 
-  private getDate = (value: Timestamp): Date | null =>  
-    value?.toDate?.() ?? null;
+  private getDate = (value: Timestamp | string | undefined): Date | null =>
+    typeof value === 'string' ? new Date(value) : value?.toDate?.() ?? null;
 }

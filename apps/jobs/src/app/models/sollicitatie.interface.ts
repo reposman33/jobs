@@ -1,11 +1,13 @@
+import { Timestamp } from "@angular/fire/firestore";
+
 export interface Sollicitatie {
   id: string;
   aanvraag: string;
-  datum: Date;
+  datum: Timestamp;
   bedrijf: string;
   functie: string;
   locatie: string;
   motivatie: string;
-  sluitingsdatum: Date;
+  sluitingsdatum: Timestamp;
   status: 'accepted' | 'rejected' | 'pending';
 }
