@@ -59,8 +59,8 @@ export class AddSollicitatieComponent implements OnInit {
   private storageService = inject(StorageService);
   private authService = inject(AuthService);
   protected form!: FormGroup;
-  protected locatie$: Promise<string[]> =
-    this.storageService.getLocaties();
+  protected locatie$: Promise<string[]> = this.storageService.getLocaties();
+  protected bedrijven$: Promise<string[]> = this.storageService.getBedrijven()
   protected title = 'Nieuwe sollicitatie toevoegen';
 
   ngOnInit(): void {

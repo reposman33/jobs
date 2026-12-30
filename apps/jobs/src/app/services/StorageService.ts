@@ -95,6 +95,18 @@ export class StorageService {
     });
   }
 
+  getBedrijven(): Promise<string[]> {
+    return this.getDocumentsOnce().then((jobs): string[] => {
+      const bedrijvenSet = new Set<string>();
+      jobs.forEach((sollicitatie) => {
+        if (sollicitatie.bedrijf) {
+          bedrijvenSet.add(sollicitatie.bedrijf);
+        }
+      });
+      return Array.from(bedrijvenSet).sort((a, b) => a.localeCompare(b, 'NL'));
+    });
+  }
+
   async searchSollicitaties(searchText: string): Promise<Sollicitatie[]> {
     const jobs = await this.getDocumentsOnce();
     const needle = searchText.trim().toLowerCase();
