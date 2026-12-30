@@ -89,6 +89,7 @@
   "overrides": {
     "glob": "latest",
     "uuid": "latest",
+    "picomatch": "^4.0.4",
     "**": {
       "glob": "latest",
       "uuid": "latest"
