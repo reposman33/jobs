@@ -83,20 +83,16 @@ export class StorageService {
     );
   }
 
-  getLocaties(): Promise<Pick<Sollicitatie, 'locatie'>[]> {
-    return this.getDocumentsOnce().then(
-      (jobs: Sollicitatie[]): Pick<Sollicitatie, 'locatie'>[] => {
-        const locatiesSet = new Set<Pick<Sollicitatie, 'locatie'>>();
-        jobs.forEach((sollicitatie) => {
-          if (sollicitatie.locatie) {
-            locatiesSet.add(
-              sollicitatie.locatie as unknown as Pick<Sollicitatie, 'locatie'>
-            );
-          }
-        });
-        return Array.from(locatiesSet);
-      }
-    );
+  getLocaties(): Promise<string[]> {
+    return this.getDocumentsOnce().then((jobs: Sollicitatie[]): string[] => {
+      const locatiesSet = new Set<string>();
+      jobs.forEach((sollicitatie) => {
+        if (sollicitatie.locatie) {
+          locatiesSet.add(sollicitatie.locatie);
+        }
+      });
+      return Array.from(locatiesSet).sort((a, b) => a.localeCompare(b, 'NL'));
+    });
   }
 
   async searchSollicitaties(searchText: string): Promise<Sollicitatie[]> {

@@ -59,7 +59,7 @@ export class AddSollicitatieComponent implements OnInit {
   private storageService = inject(StorageService);
   private authService = inject(AuthService);
   protected form!: FormGroup;
-  protected locatie$: Promise<Pick<Sollicitatie, 'locatie'>[]> =
+  protected locatie$: Promise<string[]> =
     this.storageService.getLocaties();
   protected title = 'Nieuwe sollicitatie toevoegen';
 
