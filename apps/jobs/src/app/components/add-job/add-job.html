@@ -32,8 +32,8 @@
     <div class="grid grid-cols-2 gap-4">
       <mat-form-field class="w-full">
         <mat-label>Bedrijf</mat-label>
-        <input matInput formControlName="bedrijf" [matAutocomplete]="auto" />
-        <mat-autocomplete #auto="matAutocomplete">
+        <input matInput formControlName="bedrijf" [matAutocomplete]="bedrijf" />
+        <mat-autocomplete #bedrijf="matAutocomplete">
           <mat-option *ngFor="let bedrijf of (bedrijven$ | async)" [value]="bedrijf">
             {{ bedrijf }}
           </mat-option>
@@ -46,12 +46,12 @@
         <input
           matInput
           formControlName="locatie"
-          [matAutocomplete]="auto"
+          [matAutocomplete]="locatie"
           placeholder="...of type een nieuwe locatie"
           data-test="input_locatie"
         />
 
-        <mat-autocomplete #auto="matAutocomplete">
+        <mat-autocomplete #locatie="matAutocomplete">
           <mat-option
             *ngFor="let locatie of (locatie$ | async)"
             [value]="locatie"
